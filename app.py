@@ -95,13 +95,12 @@ def train_models():
     models = {
         "Ridge Regression": make_pipeline(StandardScaler(), Ridge(alpha=10)),
         "Random Forest": RandomForestRegressor(
-            n_estimators=300, random_state=42, n_jobs=-1
+            n_estimators=150, random_state=42, n_jobs=1
         ),
         "Gradient Boosting": GradientBoostingRegressor(
-            n_estimators=300, learning_rate=0.05, max_depth=3, random_state=42
+            n_estimators=150, learning_rate=0.08, max_depth=3, random_state=42
         ),
     }
-
     results, preds = [], {}
     for name, m in models.items():
         m.fit(X_tr, y_tr)
@@ -157,7 +156,7 @@ tab1, tab2, tab3 = st.tabs(
     ["🔬 Single molecule", "📄 Batch (CSV)", "📊 Model performance"]
 )
 
-# ---------------------------------------------------------------- Single molecule
+           # Single molecule
 with tab1:
     examples = {
         "Ethanol": "CCO",
