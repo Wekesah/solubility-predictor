@@ -1,0 +1,8 @@
+streamlit
+rdkit
+pandas
+numpy
+scikit-learn
+pillow
+matplotlib
+openpyxl
