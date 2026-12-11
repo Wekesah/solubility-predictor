@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 acid_vol = 25.0   # mL of HCl
 acid_conc = 0.1   # mol/L
 base_conc = 0.1   # mol/L NaOH
-
+up
 volumes = np.linspace(0, 50, 501)   # mL of NaOH added
 ph = []
 

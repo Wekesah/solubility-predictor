@@ -1,6 +1,6 @@
 # Solubility prediction: steps 1-3
 # Before running, install libraries in the VS Code terminal:
-#   pip install rdkit pandas scikit-learn matplotlib
+# pip install rdkit pandas scikit-learn matplotlib
 
 # %% Load the ESOL (Delaney) dataset
 import pandas as pd
