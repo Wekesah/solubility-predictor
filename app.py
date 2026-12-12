@@ -210,6 +210,13 @@ with tab1:
     }
     choice = st.selectbox("Try an example", ["Type your own"] + list(examples))
     default = examples.get(choice, "")
+    batch_options = st.session_state.get("batch_options", {})
+    if batch_options:
+        pick = st.selectbox(
+            "Or pick from your uploaded batch", ["(none)"] + list(batch_options)
+        )
+        if pick != "(none)":
+            default = batch_options[pick]
     user_input = st.text_input(
         "SMILES or compound name", value=default, placeholder="e.g. CCO or aspirin"
     )
@@ -308,6 +315,15 @@ with tab2:
           else:
               feats = [featurize(s) for s in data[col]]
               ok = [i for i, f in enumerate(feats) if f is not None]
+              name_col = next((c for c in data.columns if c.strip().lower() == "name"), None)
+              batch_options = {}
+              for i in ok:
+                  smi = str(data[col].iloc[i]).strip()
+                  label = f"{data[name_col].iloc[i]} - {smi}" if name_col else smi
+                  batch_options[label] = smi
+              if st.session_state.get("batch_options") != batch_options:
+                  st.session_state["batch_options"] = batch_options
+                  st.rerun()   
               result = data.copy()
               result["Predicted logS"] = np.nan
               result["Class"] = "Invalid SMILES"
